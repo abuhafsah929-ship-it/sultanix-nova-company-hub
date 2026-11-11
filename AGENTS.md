@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep the product catalog in `src/lib/products.ts` and render each entry at `/products/$slug` so new products can be added without redesigning shared pages.
