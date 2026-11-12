@@ -181,7 +181,7 @@ export function ProductCard({ product, featured = false }: { product: Product; f
     >
       <span className="product-card-top">
         <span className="product-icon"><Icon aria-hidden="true" /></span>
-        <span className="product-status"><span /> In development</span>
+        <span className="product-status"><span /> Status to be confirmed</span>
       </span>
       <span className="product-card-copy">
         <span className="product-category-label">{product.category}</span>
