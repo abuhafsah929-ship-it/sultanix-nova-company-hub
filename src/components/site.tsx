@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandLockup, BrandLogo } from "@/components/brand";
-import type { allProducts } from "@/lib/products";
+import { PRODUCT_STATUS_LABEL, type allProducts } from "@/lib/products";
 
 const navigation = [
   { label: "Home", to: "/" as const },
@@ -174,7 +174,7 @@ export function ProductCard({ product, featured = false }: { product: Product; f
     >
       <span className="product-card-top">
         <span className="product-icon"><Icon aria-hidden="true" /></span>
-        <span className="product-status"><span /> Status to be confirmed</span>
+        <span className="product-status"><span /> {PRODUCT_STATUS_LABEL}</span>
       </span>
       <span className="product-card-copy">
         <span className="product-category-label">{product.category}</span>

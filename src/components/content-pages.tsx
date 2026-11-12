@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Cpu, Layers3, Lightbulb, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeading, ProductCard, SectionIntro, TextLink } from "@/components/site";
-import { productCategories } from "@/lib/products";
+import { PRODUCT_STATUS_LABEL, productCategories } from "@/lib/products";
 import { BrandLogo } from "@/components/brand";
 
 export function ProductsPage() {
@@ -29,10 +29,9 @@ export function ProductDetailPage({ product }: { product: (typeof productCategor
       <section className="product-detail-content section-padding">
         <div className="product-detail-aside"><span className="section-index">SULTANIX DIGITAL ECOSYSTEM</span><span className="detail-glyph"><Sparkles aria-hidden="true" /></span></div>
         <div className="product-detail-copy">
-          <span className="product-status detail-status"><span /> Launch status to be confirmed</span>
+          <span className="product-status detail-status"><span /> {PRODUCT_STATUS_LABEL}</span>
           <h2>A product of<br />SULTANIX TECHNOLOGIES LTD.</h2>
-          <p>{product.description} This dedicated product page is ready for official product information and a verified destination when available.</p>
-          <p>No launch status or live application link has been supplied, so this page does not describe the product as available.</p>
+          <p>Official product information and a verified destination are awaiting confirmation.</p>
           <Button asChild variant="outline"><Link to="/products">Explore all products <ArrowUpRight aria-hidden="true" /></Link></Button>
         </div>
       </section>

@@ -1,3 +1,6 @@
+// One status wording for the whole site until the verified product inventory arrives.
+export const PRODUCT_STATUS_LABEL = "Status to be confirmed";
+
 export const productCategories = [
   {
     name: "AI & Technology",
