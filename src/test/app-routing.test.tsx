@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches a product destination to its dedicated detail page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/products/ai-studio");
+
+    expect(matches.at(-1)?.routeId).toBe("/products_/$slug");
+  });
 });
