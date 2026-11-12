@@ -7,8 +7,9 @@ export const Route = createFileRoute("/innovation")({
     { name: "description", content: "See how SULTANIX explores new ideas and develops a growing portfolio of digital products and ventures." },
     { property: "og:title", content: "Innovation | SULTANIX TECHNOLOGIES LTD" },
     { property: "og:description", content: "Exploring new ideas across the SULTANIX digital ecosystem." },
+    { property: "og:url", content: "/innovation" },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  ], links: [{ rel: "canonical", href: "/innovation" }] }),
   component: InnovationPage,
 });

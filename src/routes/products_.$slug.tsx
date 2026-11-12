@@ -8,12 +8,12 @@ export const Route = createFileRoute("/products_/$slug")({
     if (!product) throw notFound();
     return product;
   },
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, params }) => ({
     meta: [
       { title: `${loaderData?.name ?? "Product"} | SULTANIX TECHNOLOGIES LTD` },
       {
         name: "description",
-        content: loaderData?.description ?? "A product in the SULTANIX digital ecosystem.",
+        content: `${loaderData?.name ?? "This product"} is part of the SULTANIX TECHNOLOGIES LTD digital ecosystem. Official product information is awaiting confirmation.`,
       },
       {
         property: "og:title",
@@ -21,11 +21,13 @@ export const Route = createFileRoute("/products_/$slug")({
       },
       {
         property: "og:description",
-        content: loaderData?.description ?? "A product in the SULTANIX digital ecosystem.",
+        content: `${loaderData?.name ?? "This product"} is part of the SULTANIX TECHNOLOGIES LTD digital ecosystem. Official product information is awaiting confirmation.`,
       },
+      { property: "og:url", content: `/products/${params.slug}` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `/products/${params.slug}` }],
   }),
   component: ProductDetailRoute,
 });

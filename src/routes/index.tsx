@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Blocks, Cpu } from "lucide-react";
-import campusImage from "@/assets/sultanix-technology-campus.jpg";
+import campusImage from "@/assets/sultanix-technology-campus.webp";
 import { Button } from "@/components/ui/button";
 import { ProductCard, SectionIntro } from "@/components/site";
 import { BrandEmblem } from "@/components/brand";
@@ -13,9 +13,11 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Discover the SULTANIX digital ecosystem: AI-powered products, software solutions, and technology ventures built for what comes next." },
       { property: "og:title", content: "SULTANIX TECHNOLOGIES LTD | Technology for what comes next" },
       { property: "og:description", content: "A growing digital ecosystem of AI-powered products, software solutions, and technology ventures." },
+      { property: "og:url", content: "/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
   component: HomePage,
 });

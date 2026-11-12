@@ -162,7 +162,7 @@
 .intro-statement { margin: -12px 0 23px; color: var(--navy-deep); font: 500 45px/1.28 var(--font-display); }
 .intro-statement span { color: oklch(0.64 0.085 76); }
 .intro-description { max-width: 580px; margin: 0 0 22px; color: var(--muted-foreground); font-size: 14px; line-height: 1.9; }
-.text-link { display: inline-flex; align-items: center; gap: 11px; color: var(--navy); font-size: 12px; font-weight: 600; text-decoration: none; transition: gap 180ms ease, color 180ms ease; }
+.text-link { display: inline-flex; align-items: center; min-height: 24px; gap: 11px; color: var(--navy); font-size: 12px; font-weight: 600; text-decoration: none; transition: gap 180ms ease, color 180ms ease; }
 .text-link:hover { gap: 16px; color: oklch(0.56 0.09 75); }
 .text-link svg { width: 15px; height: 15px; color: var(--gold); }
 
@@ -234,7 +234,7 @@
 .footer-brand-column > p { max-width: 320px; margin: 17px 0 0; color: oklch(0.75 0.015 250); font-size: 11px; line-height: 1.8; }
 .footer-link-group { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
 .footer-label { margin-bottom: 3px; color: var(--gold-light); font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.footer-link-group > a { color: oklch(0.8 0.012 250); text-decoration: none; font-size: 11px; transition: color 180ms ease; }
+.footer-link-group > a { display: inline-flex; align-items: center; min-height: 24px; color: oklch(0.8 0.012 250); text-decoration: none; font-size: 11px; transition: color 180ms ease; }
 .footer-link-group > a:hover { color: var(--gold-light); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 18px; padding: 17px 0; border-top: 1px solid var(--line-light); color: oklch(0.69 0.014 250); font-size: 9px; }
 
