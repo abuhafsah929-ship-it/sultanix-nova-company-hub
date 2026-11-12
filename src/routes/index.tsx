@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Blocks, Cpu, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Blocks, Cpu } from "lucide-react";
 import campusImage from "@/assets/sultanix-technology-campus.jpg";
 import { Button } from "@/components/ui/button";
 import { ProductCard, SectionIntro } from "@/components/site";
+import { BrandEmblem } from "@/components/brand";
 import { productCategories } from "@/lib/products";
 
 export const Route = createFileRoute("/")({
@@ -49,7 +50,7 @@ function HomePage() {
       </section>
 
       <section className="home-intro section-padding">
-        <div className="intro-aside"><span className="section-index">01 / WHO WE ARE</span><span className="intro-mark"><Sparkles aria-hidden="true" /></span></div>
+        <div className="intro-aside"><span className="section-index">01 / WHO WE ARE</span><BrandEmblem className="intro-emblem" decorative /></div>
         <div className="intro-copy">
           <p className="intro-statement">One parent company.<br />A world of <span>possibilities.</span></p>
           <p className="intro-description">SULTANIX TECHNOLOGIES LTD is building a unified digital ecosystem across artificial intelligence, business solutions, education and emerging ventures.</p>
@@ -64,7 +65,7 @@ function HomePage() {
         </div>
         <div className="ecosystem-bento">
           <div className="ecosystem-feature">
-            <div className="ecosystem-feature-orbit" aria-hidden="true"><span /><span /><span /><Sparkles /></div>
+            <div className="ecosystem-feature-orbit" aria-hidden="true"><span /><span /><span /><BrandEmblem tone="dark" className="orbit-emblem" decorative /></div>
             <span className="bento-label"><Cpu aria-hidden="true" /> AI & Technology</span>
             <div className="ecosystem-feature-copy">
               <h3>Ideas, meet<br />intelligence.</h3>

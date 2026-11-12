@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandLockup, BrandLogo } from "@/components/brand";
 import type { allProducts } from "@/lib/products";
 
 const navigation = [
@@ -52,19 +53,11 @@ const productIcons: Record<string, LucideIcon> = {
   events: CalendarDays,
 };
 
-export function BrandMark({ inverse = false }: { inverse?: boolean }) {
+export function BrandMark({ inverse = false, stacked = false }: { inverse?: boolean; stacked?: boolean }) {
+  const tone = inverse ? "dark" : "light";
   return (
-    <Link to="/" aria-label="SULTANIX Technologies home" className="brand-mark">
-      <span className="brand-symbol" aria-hidden="true">
-        <span>S</span>
-        <span>X</span>
-      </span>
-      <span className="brand-lockup">
-        <span className={inverse ? "brand-name brand-name-inverse" : "brand-name"}>SULTANIX</span>
-        <span className={inverse ? "brand-subtitle brand-subtitle-inverse" : "brand-subtitle"}>
-          TECHNOLOGIES LTD
-        </span>
-      </span>
+    <Link to="/" aria-label="SULTANIX TECHNOLOGIES LTD home" className={stacked ? "brand-mark brand-mark-stacked" : "brand-mark"}>
+      {stacked ? <BrandLogo tone={tone} /> : <BrandLockup tone={tone} />}
     </Link>
   );
 }
@@ -125,7 +118,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand-column">
-          <BrandMark inverse />
+          <BrandMark inverse stacked />
           <p>Building what comes next through thoughtful technology and digital products.</p>
         </div>
         <div className="footer-link-group">

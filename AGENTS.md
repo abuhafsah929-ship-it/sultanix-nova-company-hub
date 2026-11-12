@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 Keep the product catalog in `src/lib/products.ts` and render each entry at `/products/$slug` so new products can be added without redesigning shared pages.
+
+Render the SULTANIX logo only through `src/components/brand.tsx` (BrandLogo, BrandEmblem, BrandLockup), which uses light/dark cut-outs of the official artwork, so every brand spot stays identical.

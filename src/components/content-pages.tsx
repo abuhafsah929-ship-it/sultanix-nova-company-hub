@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Compass, Cpu, Globe2, Layers3, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowUpRight, Compass, Cpu, Layers3, Lightbulb, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeading, ProductCard, SectionIntro, TextLink } from "@/components/site";
 import { productCategories } from "@/lib/products";
+import { BrandLogo } from "@/components/brand";
 
 export function ProductsPage() {
   return (
@@ -44,7 +45,7 @@ export function AboutPage() {
     <main>
       <PageHeading eyebrow="About SULTANIX" title="One company. A wider horizon." description="SULTANIX TECHNOLOGIES LTD is an ambitious technology company building digital products, AI-powered applications, software solutions and technology services." />
       <section className="about-manifesto section-padding">
-        <div className="manifesto-side"><span className="section-index">THE PARENT COMPANY</span><span className="manifesto-icon"><Globe2 aria-hidden="true" /></span></div>
+        <div className="manifesto-side"><span className="section-index">THE PARENT COMPANY</span><BrandLogo className="manifesto-logo" /></div>
         <div className="manifesto-copy"><span className="eyebrow"><span className="eyebrow-dot" />Our company</span><h2>Independent thinking.<br /><span>Connected possibilities.</span></h2><p>SULTANIX is the parent company and master brand for a growing portfolio of products and ventures. Every offering belongs to one unified digital ecosystem, shaped by a shared commitment to technology and new ideas.</p><TextLink to="/products">Explore the ecosystem</TextLink></div>
       </section>
       <section className="about-dark-section section-padding"><SectionIntro eyebrow="Our point of view" title="Build with purpose. Think beyond today." description="A clear direction for building technology that can grow with the people and possibilities it serves." dark /><div className="principle-grid"><article><span>01</span><h3>Curiosity first</h3><p>Approach emerging technology as an opportunity to ask better questions and explore new possibilities.</p></article><article><span>02</span><h3>Connected by design</h3><p>Bring products and ventures together under a consistent, recognizable parent brand.</p></article><article><span>03</span><h3>Ready to grow</h3><p>Make room for new ideas and future products within one evolving technology ecosystem.</p></article></div></section>
