@@ -1,43 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Compass, Cpu, Layers3, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowUpRight, Compass, Cpu, Layers3, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeading, ProductCard, SectionIntro, TextLink } from "@/components/site";
-import { PRODUCT_STATUS_LABEL, productCategories } from "@/lib/products";
+import { PageHeading, SectionIntro, TextLink } from "@/components/site";
 import { BrandLogo } from "@/components/brand";
 
-export function ProductsPage() {
-  return (
-    <main>
-      <PageHeading eyebrow="Our products" title="One ecosystem. Many possibilities." description="Explore the products and digital ventures taking shape under SULTANIX TECHNOLOGIES LTD." />
-      <div className="portfolio-content">
-        <div className="portfolio-note"><span className="eyebrow"><span className="eyebrow-dot" />Portfolio information</span><p>Product availability and launch status have not yet been confirmed. No external destinations are listed until official links are provided.</p></div>
-        {productCategories.map((category, categoryIndex) => (
-          <section className="product-category-section" key={category.name}>
-            <div className="product-category-heading"><span className="section-index">{String(categoryIndex + 1).padStart(2, "0")} / PORTFOLIO</span><div><h2>{category.name}</h2><p>{category.introduction}</p></div></div>
-            <div className="product-category-grid">{category.products.map((product) => <ProductCard key={product.slug} product={{ ...product, category: category.name }} />)}</div>
-          </section>
-        ))}
-      </div>
-    </main>
-  );
-}
-
-export function ProductDetailPage({ product }: { product: (typeof productCategories)[number]["products"][number] & { category: string } }) {
-  return (
-    <main>
-      <PageHeading eyebrow={product.category} title={product.name} description={product.description} />
-      <section className="product-detail-content section-padding">
-        <div className="product-detail-aside"><span className="section-index">SULTANIX DIGITAL ECOSYSTEM</span><span className="detail-glyph"><Sparkles aria-hidden="true" /></span></div>
-        <div className="product-detail-copy">
-          <span className="product-status detail-status"><span /> {PRODUCT_STATUS_LABEL}</span>
-          <h2>A product of<br />SULTANIX TECHNOLOGIES LTD.</h2>
-          <p>Official product information and a verified destination are awaiting confirmation.</p>
-          <Button asChild variant="outline"><Link to="/products">Explore all products <ArrowUpRight aria-hidden="true" /></Link></Button>
-        </div>
-      </section>
-    </main>
-  );
-}
+export { ProductsPage, ProductDetailPage } from "@/components/products";
 
 export function AboutPage() {
   return (
