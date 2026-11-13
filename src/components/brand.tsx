@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import logoLight from "@/assets/brand/sultanix-logo-light.png.asset.json";
-import logoDark from "@/assets/brand/sultanix-logo-dark.png.asset.json";
-import emblemLight from "@/assets/brand/sultanix-emblem-light.png.asset.json";
-import emblemDark from "@/assets/brand/sultanix-emblem-dark.png.asset.json";
-import wordmarkLight from "@/assets/brand/sultanix-wordmark-light.png.asset.json";
-import wordmarkDark from "@/assets/brand/sultanix-wordmark-dark.png.asset.json";
+import logoLight from "@/assets/brand/sultanix-logo-light.png";
+import logoDark from "@/assets/brand/sultanix-logo-dark.png";
+import emblemLight from "@/assets/brand/sultanix-emblem-light.png";
+import emblemDark from "@/assets/brand/sultanix-emblem-dark.png";
+import wordmarkLight from "@/assets/brand/sultanix-wordmark-light.png";
+import wordmarkDark from "@/assets/brand/sultanix-wordmark-dark.png";
 
 /**
  * Official SULTANIX TECHNOLOGIES LTD logo, cut from the supplied artwork.
@@ -13,16 +13,23 @@ import wordmarkDark from "@/assets/brand/sultanix-wordmark-dark.png.asset.json";
  */
 export type BrandTone = "light" | "dark";
 
+// Bundle the recovered originals so previews and production need no hosting-only asset gateway.
 export const brandAssets = {
-  logo: { light: logoLight.url, dark: logoDark.url },
-  emblem: { light: emblemLight.url, dark: emblemDark.url },
-  wordmark: { light: wordmarkLight.url, dark: wordmarkDark.url },
+  logo: { light: logoLight, dark: logoDark },
+  emblem: { light: emblemLight, dark: emblemDark },
+  wordmark: { light: wordmarkLight, dark: wordmarkDark },
 };
 
 const LOGO_ALT = "SULTANIX TECHNOLOGIES LTD";
 
 /** Full stacked logo: emblem above the wordmark, exactly as supplied. */
-export function BrandLogo({ tone = "light", className = "" }: { tone?: BrandTone; className?: string }) {
+export function BrandLogo({
+  tone = "light",
+  className = "",
+}: {
+  tone?: BrandTone;
+  className?: string;
+}) {
   return (
     <img
       src={brandAssets.logo[tone]}
@@ -62,8 +69,21 @@ export function BrandEmblem({
 export function BrandLockup({ tone = "light" }: { tone?: BrandTone }) {
   return (
     <span className="brand-lockup-images">
-      <img src={brandAssets.emblem[tone]} alt="" aria-hidden="true" width={412} height={411} className="brand-lockup-emblem" />
-      <img src={brandAssets.wordmark[tone]} alt={LOGO_ALT} width={700} height={160} className="brand-lockup-wordmark" />
+      <img
+        src={brandAssets.emblem[tone]}
+        alt=""
+        aria-hidden="true"
+        width={412}
+        height={411}
+        className="brand-lockup-emblem"
+      />
+      <img
+        src={brandAssets.wordmark[tone]}
+        alt={LOGO_ALT}
+        width={700}
+        height={160}
+        className="brand-lockup-wordmark"
+      />
     </span>
   );
 }
@@ -95,10 +115,23 @@ export function BrandLoadingScreen() {
   if (state === "gone") return null;
 
   return (
-    <div className={state === "leaving" ? "brand-loader brand-loader-leaving" : "brand-loader"} role="status" aria-live="polite">
+    <div
+      className={state === "leaving" ? "brand-loader brand-loader-leaving" : "brand-loader"}
+      role="status"
+      aria-live="polite"
+    >
       <div className="brand-loader-inner">
-        <img src={brandAssets.logo.dark} alt={LOGO_ALT} width={708} height={622} className="brand-loader-logo" fetchPriority="high" />
-        <span className="brand-loader-bar" aria-hidden="true"><span /></span>
+        <img
+          src={brandAssets.logo.dark}
+          alt={LOGO_ALT}
+          width={708}
+          height={622}
+          className="brand-loader-logo"
+          fetchPriority="high"
+        />
+        <span className="brand-loader-bar" aria-hidden="true">
+          <span />
+        </span>
         <span className="sr-only">Loading SULTANIX TECHNOLOGIES LTD</span>
       </div>
     </div>

@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowDown,
   ArrowDownRight,
@@ -31,7 +32,7 @@ const navigation = [
   { label: "Home", to: "/" as const },
   { label: "About us", to: "/about" as const },
   { label: "Products", to: "/products" as const },
-  { label: "Technology & solutions", to: "/technology" as const },
+  { label: "Technology", to: "/technology" as const },
   { label: "Innovation", to: "/innovation" as const },
 ];
 
@@ -53,10 +54,20 @@ const productIcons: Record<string, LucideIcon> = {
   events: CalendarDays,
 };
 
-export function BrandMark({ inverse = false, stacked = false }: { inverse?: boolean; stacked?: boolean }) {
+export function BrandMark({
+  inverse = false,
+  stacked = false,
+}: {
+  inverse?: boolean;
+  stacked?: boolean;
+}) {
   const tone = inverse ? "dark" : "light";
   return (
-    <Link to="/" aria-label="SULTANIX TECHNOLOGIES LTD home" className={stacked ? "brand-mark brand-mark-stacked" : "brand-mark"}>
+    <Link
+      to="/"
+      aria-label="SULTANIX TECHNOLOGIES LTD home"
+      className={stacked ? "brand-mark brand-mark-stacked" : "brand-mark"}
+    >
       {stacked ? <BrandLogo tone={tone} /> : <BrandLockup tone={tone} />}
     </Link>
   );
@@ -64,58 +75,113 @@ export function BrandMark({ inverse = false, stacked = false }: { inverse?: bool
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useRouterState({ select: (state) => state.location });
+  const isHome = location.pathname === "/";
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.href, location.state.__TSR_key]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 1025px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [menuOpen]);
 
   return (
-    <header className="site-header">
-      <div className="site-header-inner">
-        <BrandMark />
-        <nav aria-label="Main navigation" className="desktop-navigation">
-          {navigation.map((item) => (
-            <Link key={item.label} to={item.to} className="navigation-link">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Button asChild className="header-contact">
-          <Link to="/contact">
-            Get in touch <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          className="mobile-menu-toggle"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </Button>
-      </div>
-      {menuOpen && (
-        <nav aria-label="Mobile navigation" className="mobile-navigation">
-          {navigation.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              onClick={() => setMenuOpen(false)}
-              className="mobile-navigation-link"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link to="/contact" onClick={() => setMenuOpen(false)} className="mobile-navigation-link">
-            Contact us <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </nav>
+    <>
+      {isHome && (
+        <a href="#main-content" className="premium-skip-link">
+          Skip to content
+        </a>
       )}
-    </header>
+      <header className={isHome ? "site-header site-header-home" : "site-header"}>
+        <div className="site-header-inner">
+          <BrandMark inverse={isHome} />
+          <nav aria-label="Main navigation" className="desktop-navigation">
+            {navigation.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                activeOptions={{ exact: item.to === "/" }}
+                activeProps={{ "aria-current": "page" }}
+                className="navigation-link"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <Button asChild className="header-contact">
+            <Link to="/contact">
+              Let’s talk <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </Button>
+          <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+            <Dialog.Trigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Open navigation menu"
+                className="mobile-menu-toggle"
+              >
+                <Menu aria-hidden="true" />
+              </Button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="mobile-menu-backdrop" />
+              <Dialog.Content className="mobile-menu-dialog">
+                <Dialog.Title className="sr-only">Explore SULTANIX</Dialog.Title>
+                <Dialog.Description className="sr-only">
+                  Navigate the company, products and technology pages.
+                </Dialog.Description>
+                <div className="mobile-menu-dialog-top">
+                  <BrandLockup tone="dark" />
+                  <Dialog.Close asChild>
+                    <button
+                      type="button"
+                      className="mobile-menu-close"
+                      aria-label="Close navigation menu"
+                    >
+                      <X aria-hidden="true" />
+                    </button>
+                  </Dialog.Close>
+                </div>
+                <nav aria-label="Mobile navigation" className="mobile-menu-links">
+                  {navigation.map((item) => (
+                    <Link
+                      key={item.label}
+                      to={item.to}
+                      activeOptions={{ exact: item.to === "/" }}
+                      activeProps={{ "aria-current": "page" }}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {item.label}
+                      <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  ))}
+                  <Link to="/contact" onClick={() => setMenuOpen(false)}>
+                    Let’s talk <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                </nav>
+                <p className="mobile-menu-caption">
+                  Independent thinking. Connected possibilities.
+                </p>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </div>
+      </header>
+    </>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer premium-footer">
       <div className="footer-main">
         <div className="footer-brand-column">
           <BrandMark inverse stacked />
@@ -154,7 +220,10 @@ export function SectionIntro({
 }) {
   return (
     <div className={dark ? "section-intro section-intro-dark" : "section-intro"}>
-      <span className="eyebrow"><span className="eyebrow-dot" />{eyebrow}</span>
+      <span className="eyebrow">
+        <span className="eyebrow-dot" />
+        {eyebrow}
+      </span>
       <h2>{title}</h2>
       <p>{description}</p>
     </div>
@@ -163,7 +232,13 @@ export function SectionIntro({
 
 type Product = (typeof allProducts)[number];
 
-export function ProductCard({ product, featured = false }: { product: Product; featured?: boolean }) {
+export function ProductCard({
+  product,
+  featured = false,
+}: {
+  product: Product;
+  featured?: boolean;
+}) {
   const Icon = productIcons[product.icon] ?? Command;
 
   return (
@@ -173,15 +248,28 @@ export function ProductCard({ product, featured = false }: { product: Product; f
       className={featured ? "product-card product-card-featured" : "product-card"}
     >
       <span className="product-card-top">
-        <span className="product-icon"><Icon aria-hidden="true" /></span>
-        <span className="product-status"><span /> {PRODUCT_STATUS_LABEL}</span>
+        <span className="product-icon">
+          <Icon aria-hidden="true" />
+        </span>
+        <span className="product-status">
+          <span /> {PRODUCT_STATUS_LABEL}
+        </span>
       </span>
+      {featured && (
+        <span className="product-card-art" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <Icon />
+        </span>
+      )}
       <span className="product-card-copy">
         <span className="product-category-label">{product.category}</span>
         <span className="product-card-name">{product.name}</span>
         <span className="product-card-description">{product.description}</span>
       </span>
       <span className="product-card-action" aria-label={`View ${product.name}`}>
+        {featured && <span className="product-card-action-label">Explore product</span>}
         <ArrowUpRight aria-hidden="true" />
       </span>
     </Link>
@@ -200,7 +288,10 @@ export function PageHeading({
   return (
     <section className="page-heading-band">
       <div className="page-heading-inner">
-        <span className="eyebrow"><span className="eyebrow-dot" />{eyebrow}</span>
+        <span className="eyebrow">
+          <span className="eyebrow-dot" />
+          {eyebrow}
+        </span>
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
@@ -209,10 +300,17 @@ export function PageHeading({
   );
 }
 
-export function TextLink({ to, children }: { to: "/products" | "/about" | "/contact"; children: string }) {
+export function TextLink({
+  to,
+  children,
+}: {
+  to: "/products" | "/about" | "/contact";
+  children: string;
+}) {
   return (
     <Link to={to} className="text-link">
-      {children}<ArrowDownRight aria-hidden="true" />
+      {children}
+      <ArrowDownRight aria-hidden="true" />
     </Link>
   );
 }

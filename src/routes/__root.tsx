@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "@/components/site";
-import { BrandLoadingScreen, BrandLogo, brandAssets } from "@/components/brand";
+import { BrandLogo } from "@/components/brand";
 
 function NotFoundComponent() {
   return (
@@ -83,10 +83,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "SULTANIX TECHNOLOGIES LTD" },
-      { name: "description", content: "SULTANIX TECHNOLOGIES LTD builds digital products, AI-powered applications, software solutions and technology services." },
+      {
+        name: "description",
+        content:
+          "SULTANIX TECHNOLOGIES LTD builds digital products, AI-powered applications, software solutions and technology services.",
+      },
       { name: "author", content: "SULTANIX TECHNOLOGIES LTD" },
       { property: "og:title", content: "SULTANIX TECHNOLOGIES LTD" },
-      { property: "og:description", content: "A growing digital ecosystem of products, applications and technology solutions." },
+      {
+        property: "og:description",
+        content: "A growing digital ecosystem of products, applications and technology solutions.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -95,12 +102,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" },
+      {
+        rel: "preload",
+        as: "font",
+        href: "/fonts/sora-latin-variable.woff2",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        href: "/fonts/inter-latin-variable.woff2",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preload", as: "image", href: brandAssets.logo.dark },
     ],
   }),
   shellComponent: RootShell,
@@ -128,7 +145,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <BrandLoadingScreen />
       <SiteHeader />
       <Outlet />
       <SiteFooter />
