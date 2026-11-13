@@ -232,6 +232,12 @@ export function SectionIntro({
 
 type Product = (typeof allProducts)[number];
 
+// Reuse the existing catalog icon mapping without changing shared card presentation.
+export function ProductIcon({ icon }: { icon: Product["icon"] }) {
+  const Icon = productIcons[icon] ?? Command;
+  return <Icon aria-hidden="true" />;
+}
+
 export function ProductCard({
   product,
   featured = false,
