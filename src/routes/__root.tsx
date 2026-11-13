@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useMatches,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -142,12 +143,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isAiStudio = useMatches({
+    select: (matches) => matches.some((match) => match.routeId === "/apps/ai-studio"),
+  });
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
+      {!isAiStudio && <SiteHeader />}
       <Outlet />
-      <SiteFooter />
+      {!isAiStudio && <SiteFooter />}
     </QueryClientProvider>
   );
 }

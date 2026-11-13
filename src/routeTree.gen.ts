@@ -15,7 +15,15 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as InnovationRouteImport } from './routes/innovation'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as TechnologyRouteImport } from './routes/technology'
+import { Route as AppsAiStudioRouteImport } from './routes/apps/ai-studio'
 import { Route as ProductsSlugRouteImport } from './routes/products_.$slug'
+import { Route as AppsAiStudioIndexRouteImport } from './routes/apps/ai-studio/index'
+import { Route as AppsAiStudioAssistantRouteImport } from './routes/apps/ai-studio/assistant'
+import { Route as AppsAiStudioFilesRouteImport } from './routes/apps/ai-studio/files'
+import { Route as AppsAiStudioProjectsRouteImport } from './routes/apps/ai-studio/projects'
+import { Route as AppsAiStudioSettingsRouteImport } from './routes/apps/ai-studio/settings'
+import { Route as AppsAiStudioUsageRouteImport } from './routes/apps/ai-studio/usage'
+import { Route as AppsAiStudioWritingRouteImport } from './routes/apps/ai-studio/writing'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,10 +55,50 @@ const TechnologyRoute = TechnologyRouteImport.update({
   path: '/technology',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppsAiStudioRoute = AppsAiStudioRouteImport.update({
+  id: '/apps/ai-studio',
+  path: '/apps/ai-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products_/$slug',
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppsAiStudioIndexRoute = AppsAiStudioIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppsAiStudioRoute,
+} as any)
+const AppsAiStudioAssistantRoute = AppsAiStudioAssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => AppsAiStudioRoute,
+} as any)
+const AppsAiStudioFilesRoute = AppsAiStudioFilesRouteImport.update({
+  id: '/files',
+  path: '/files',
+  getParentRoute: () => AppsAiStudioRoute,
+} as any)
+const AppsAiStudioProjectsRoute = AppsAiStudioProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AppsAiStudioRoute,
+} as any)
+const AppsAiStudioSettingsRoute = AppsAiStudioSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppsAiStudioRoute,
+} as any)
+const AppsAiStudioUsageRoute = AppsAiStudioUsageRouteImport.update({
+  id: '/usage',
+  path: '/usage',
+  getParentRoute: () => AppsAiStudioRoute,
+} as any)
+const AppsAiStudioWritingRoute = AppsAiStudioWritingRouteImport.update({
+  id: '/writing',
+  path: '/writing',
+  getParentRoute: () => AppsAiStudioRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -60,7 +108,15 @@ export interface FileRoutesByFullPath {
   '/innovation': typeof InnovationRoute
   '/products': typeof ProductsRoute
   '/technology': typeof TechnologyRoute
+  '/apps/ai-studio': typeof AppsAiStudioRouteWithChildren
   '/products/$slug': typeof ProductsSlugRoute
+  '/apps/ai-studio/assistant': typeof AppsAiStudioAssistantRoute
+  '/apps/ai-studio/files': typeof AppsAiStudioFilesRoute
+  '/apps/ai-studio/projects': typeof AppsAiStudioProjectsRoute
+  '/apps/ai-studio/settings': typeof AppsAiStudioSettingsRoute
+  '/apps/ai-studio/usage': typeof AppsAiStudioUsageRoute
+  '/apps/ai-studio/writing': typeof AppsAiStudioWritingRoute
+  '/apps/ai-studio/': typeof AppsAiStudioIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +126,13 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/technology': typeof TechnologyRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/apps/ai-studio/assistant': typeof AppsAiStudioAssistantRoute
+  '/apps/ai-studio/files': typeof AppsAiStudioFilesRoute
+  '/apps/ai-studio/projects': typeof AppsAiStudioProjectsRoute
+  '/apps/ai-studio/settings': typeof AppsAiStudioSettingsRoute
+  '/apps/ai-studio/usage': typeof AppsAiStudioUsageRoute
+  '/apps/ai-studio/writing': typeof AppsAiStudioWritingRoute
+  '/apps/ai-studio': typeof AppsAiStudioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,7 +142,15 @@ export interface FileRoutesById {
   '/innovation': typeof InnovationRoute
   '/products': typeof ProductsRoute
   '/technology': typeof TechnologyRoute
+  '/apps/ai-studio': typeof AppsAiStudioRouteWithChildren
   '/products_/$slug': typeof ProductsSlugRoute
+  '/apps/ai-studio/assistant': typeof AppsAiStudioAssistantRoute
+  '/apps/ai-studio/files': typeof AppsAiStudioFilesRoute
+  '/apps/ai-studio/projects': typeof AppsAiStudioProjectsRoute
+  '/apps/ai-studio/settings': typeof AppsAiStudioSettingsRoute
+  '/apps/ai-studio/usage': typeof AppsAiStudioUsageRoute
+  '/apps/ai-studio/writing': typeof AppsAiStudioWritingRoute
+  '/apps/ai-studio/': typeof AppsAiStudioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -90,7 +161,15 @@ export interface FileRouteTypes {
     | '/innovation'
     | '/products'
     | '/technology'
+    | '/apps/ai-studio'
     | '/products/$slug'
+    | '/apps/ai-studio/assistant'
+    | '/apps/ai-studio/files'
+    | '/apps/ai-studio/projects'
+    | '/apps/ai-studio/settings'
+    | '/apps/ai-studio/usage'
+    | '/apps/ai-studio/writing'
+    | '/apps/ai-studio/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +179,13 @@ export interface FileRouteTypes {
     | '/products'
     | '/technology'
     | '/products/$slug'
+    | '/apps/ai-studio/assistant'
+    | '/apps/ai-studio/files'
+    | '/apps/ai-studio/projects'
+    | '/apps/ai-studio/settings'
+    | '/apps/ai-studio/usage'
+    | '/apps/ai-studio/writing'
+    | '/apps/ai-studio'
   id:
     | '__root__'
     | '/'
@@ -108,7 +194,15 @@ export interface FileRouteTypes {
     | '/innovation'
     | '/products'
     | '/technology'
+    | '/apps/ai-studio'
     | '/products_/$slug'
+    | '/apps/ai-studio/assistant'
+    | '/apps/ai-studio/files'
+    | '/apps/ai-studio/projects'
+    | '/apps/ai-studio/settings'
+    | '/apps/ai-studio/usage'
+    | '/apps/ai-studio/writing'
+    | '/apps/ai-studio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,6 +212,7 @@ export interface RootRouteChildren {
   InnovationRoute: typeof InnovationRoute
   ProductsRoute: typeof ProductsRoute
   TechnologyRoute: typeof TechnologyRoute
+  AppsAiStudioRoute: typeof AppsAiStudioRouteWithChildren
   ProductsSlugRoute: typeof ProductsSlugRoute
 }
 
@@ -165,6 +260,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TechnologyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apps/ai-studio': {
+      id: '/apps/ai-studio'
+      path: '/apps/ai-studio'
+      fullPath: '/apps/ai-studio'
+      preLoaderRoute: typeof AppsAiStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products_/$slug': {
       id: '/products_/$slug'
       path: '/products/$slug'
@@ -172,8 +274,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apps/ai-studio/': {
+      id: '/apps/ai-studio/'
+      path: '/'
+      fullPath: '/apps/ai-studio/'
+      preLoaderRoute: typeof AppsAiStudioIndexRouteImport
+      parentRoute: typeof AppsAiStudioRoute
+    }
+    '/apps/ai-studio/assistant': {
+      id: '/apps/ai-studio/assistant'
+      path: '/assistant'
+      fullPath: '/apps/ai-studio/assistant'
+      preLoaderRoute: typeof AppsAiStudioAssistantRouteImport
+      parentRoute: typeof AppsAiStudioRoute
+    }
+    '/apps/ai-studio/files': {
+      id: '/apps/ai-studio/files'
+      path: '/files'
+      fullPath: '/apps/ai-studio/files'
+      preLoaderRoute: typeof AppsAiStudioFilesRouteImport
+      parentRoute: typeof AppsAiStudioRoute
+    }
+    '/apps/ai-studio/projects': {
+      id: '/apps/ai-studio/projects'
+      path: '/projects'
+      fullPath: '/apps/ai-studio/projects'
+      preLoaderRoute: typeof AppsAiStudioProjectsRouteImport
+      parentRoute: typeof AppsAiStudioRoute
+    }
+    '/apps/ai-studio/settings': {
+      id: '/apps/ai-studio/settings'
+      path: '/settings'
+      fullPath: '/apps/ai-studio/settings'
+      preLoaderRoute: typeof AppsAiStudioSettingsRouteImport
+      parentRoute: typeof AppsAiStudioRoute
+    }
+    '/apps/ai-studio/usage': {
+      id: '/apps/ai-studio/usage'
+      path: '/usage'
+      fullPath: '/apps/ai-studio/usage'
+      preLoaderRoute: typeof AppsAiStudioUsageRouteImport
+      parentRoute: typeof AppsAiStudioRoute
+    }
+    '/apps/ai-studio/writing': {
+      id: '/apps/ai-studio/writing'
+      path: '/writing'
+      fullPath: '/apps/ai-studio/writing'
+      preLoaderRoute: typeof AppsAiStudioWritingRouteImport
+      parentRoute: typeof AppsAiStudioRoute
+    }
   }
 }
+
+interface AppsAiStudioRouteChildren {
+  AppsAiStudioAssistantRoute: typeof AppsAiStudioAssistantRoute
+  AppsAiStudioFilesRoute: typeof AppsAiStudioFilesRoute
+  AppsAiStudioProjectsRoute: typeof AppsAiStudioProjectsRoute
+  AppsAiStudioSettingsRoute: typeof AppsAiStudioSettingsRoute
+  AppsAiStudioUsageRoute: typeof AppsAiStudioUsageRoute
+  AppsAiStudioWritingRoute: typeof AppsAiStudioWritingRoute
+  AppsAiStudioIndexRoute: typeof AppsAiStudioIndexRoute
+}
+
+const AppsAiStudioRouteChildren: AppsAiStudioRouteChildren = {
+  AppsAiStudioAssistantRoute: AppsAiStudioAssistantRoute,
+  AppsAiStudioFilesRoute: AppsAiStudioFilesRoute,
+  AppsAiStudioProjectsRoute: AppsAiStudioProjectsRoute,
+  AppsAiStudioSettingsRoute: AppsAiStudioSettingsRoute,
+  AppsAiStudioUsageRoute: AppsAiStudioUsageRoute,
+  AppsAiStudioWritingRoute: AppsAiStudioWritingRoute,
+  AppsAiStudioIndexRoute: AppsAiStudioIndexRoute,
+}
+
+const AppsAiStudioRouteWithChildren = AppsAiStudioRoute._addFileChildren(
+  AppsAiStudioRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -182,6 +357,7 @@ const rootRouteChildren: RootRouteChildren = {
   InnovationRoute: InnovationRoute,
   ProductsRoute: ProductsRoute,
   TechnologyRoute: TechnologyRoute,
+  AppsAiStudioRoute: AppsAiStudioRouteWithChildren,
   ProductsSlugRoute: ProductsSlugRoute,
 }
 export const routeTree = rootRouteImport
