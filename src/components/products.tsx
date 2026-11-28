@@ -1,163 +1,104 @@
-import { useEffect } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowDown, ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
 import { ProductIcon } from "@/components/site";
-import { allProducts, PRODUCT_STATUS_LABEL, productCategories } from "@/lib/products";
+import { allProducts, officialProducts, PRODUCT_STATUS_LABEL } from "@/lib/products";
 import "@/styles/products.css";
 
 type Product = (typeof allProducts)[number];
 
-function categoryId(name: string) {
-  return `category-${name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")}`;
-}
-
-function productCount(count: number) {
-  return `${count} ${count === 1 ? "product" : "products"}`;
-}
-
-function ProductStatus({ id }: { id?: string }) {
+function ProductStatus({ id, label = PRODUCT_STATUS_LABEL }: { id?: string; label?: string }) {
   return (
-    <span className="products-status" id={id}>
+    <span
+      className={`products-status ${label === "Planned" ? "products-status-planned" : ""} ${label === "Foundation Preview" ? "products-status-preview" : ""}`}
+      id={id}
+    >
       <span aria-hidden="true" />
-      {PRODUCT_STATUS_LABEL}
+      {label}
     </span>
   );
 }
 
-function CatalogCard({ product }: { product: Product }) {
-  const titleId = `product-${product.slug}-name`;
-  const descriptionId = `product-${product.slug}-description`;
-  const statusId = `product-${product.slug}-status`;
-
-  return (
-    <Link
-      to="/products/$slug"
-      params={{ slug: product.slug }}
-      className="products-card"
-      aria-labelledby={titleId}
-      aria-describedby={`${descriptionId} ${statusId}`}
-    >
-      <span className="products-card-top">
-        <span className="products-card-icon" data-product-icon={product.icon}>
-          <ProductIcon icon={product.icon} />
-        </span>
-        <ProductStatus id={statusId} />
-      </span>
-      <div className="products-card-copy">
-        <span className="products-card-category">{product.category}</span>
-        <h3 id={titleId}>{product.name}</h3>
-        <p id={descriptionId}>{product.description}</p>
-      </div>
-      <span className="products-card-action">
-        View product overview <ArrowRight aria-hidden="true" />
-      </span>
-    </Link>
-  );
-}
-
 export function ProductsPage() {
-  const location = useRouterState({ select: (state) => state.location });
-
-  // Keep keyboard navigation at the category reached by a shortcut or a detail-page return link.
-  // Scrolling remains with the router so native Back/Forward scroll restoration is preserved.
-  useEffect(() => {
-    if (location.hash) {
-      document.getElementById(location.hash)?.focus({ preventScroll: true });
-    }
-  }, [location.hash, location.state.__TSR_key]);
-
   return (
-    <main className="products-page">
+    <main className="products-page products-catalog-page">
       <header className="products-intro">
         <div className="products-shell">
           <p className="products-eyebrow">
             <span aria-hidden="true" />
-            Our products
+            The SULTANIX portfolio
           </p>
-          <h1>One ecosystem. Many possibilities.</h1>
+          <h1>Six product brands. One connected vision.</h1>
           <p className="products-lead">
-            Explore the products and digital ventures taking shape under SULTANIX TECHNOLOGIES LTD.
+            Discover the planned capabilities across SULTANIX Business, Assist, Edu, Secure,
+            Intelligence and AI Studio.
           </p>
         </div>
       </header>
 
-      <div className="products-directory products-shell">
+      <section
+        className="products-directory products-shell"
+        aria-labelledby="official-products-title"
+      >
         <div className="products-directory-heading">
-          <h2>Explore the portfolio</h2>
-          <p>
-            {productCount(allProducts.length)} <span aria-hidden="true">·</span>{" "}
-            {productCategories.length} categories
-          </p>
+          <div>
+            <p className="products-section-index">01 / OFFICIAL PRODUCT BRANDS</p>
+            <h2 id="official-products-title">Built for what comes next.</h2>
+          </div>
+          <p>Six focused directions across one technology company.</p>
         </div>
-        <nav aria-label="Product categories" className="products-shortcuts">
-          {productCategories.map((category) => (
-            <Link
-              key={category.name}
-              to="/products"
-              hash={categoryId(category.name)}
-              activeOptions={{ exact: true, includeHash: true }}
-              hashScrollIntoView={{ behavior: "instant", block: "start" }}
-              className="products-shortcut"
+
+        <div className="products-grid products-official-grid">
+          {officialProducts.map((product, index) => (
+            <article
+              className="products-card products-official-card"
+              key={product.slug}
+              aria-labelledby={`official-${product.slug}-name`}
             >
-              <span className="products-shortcut-name">{category.name}</span>
-              <span className="products-shortcut-bottom">
-                <span>{productCount(category.products.length)}</span>
-                <ArrowDown aria-hidden="true" />
-              </span>
-            </Link>
+              <div className="products-card-top">
+                <span className="products-card-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="products-card-icon" data-product-icon={product.icon}>
+                  <ProductIcon icon={product.icon} />
+                </span>
+              </div>
+              <div className="products-card-copy">
+                <p className="products-card-category">SULTANIX PRODUCT BRAND</p>
+                <h3 id={`official-${product.slug}-name`}>{product.name}</h3>
+                <p>{product.description}</p>
+              </div>
+              <div className="products-card-action products-official-card-action">
+                <ProductStatus label={product.status} />
+                {product.slug === "ai-studio" ? (
+                  <Link to="/apps/ai-studio" className="products-preview-link">
+                    Open foundation preview <ArrowRight aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <span className="products-coming-soon">Details coming soon</span>
+                )}
+              </div>
+            </article>
           ))}
-        </nav>
-        <aside className="products-note" aria-label="Portfolio information">
+        </div>
+
+        <aside className="products-note" aria-label="Product availability">
           <span className="products-eyebrow">
             <span aria-hidden="true" />
-            Portfolio information
+            Product availability
           </span>
           <p>
-            Product availability and launch status have not yet been confirmed. No external
-            destinations are listed until official links are provided.
+            Planned capabilities are not a statement that every feature is available today. The five
+            planned products are not presented as launched. AI Studio is a foundation preview; live
+            AI and production services are not available in this preview.
           </p>
         </aside>
-
-        {productCategories.map((category, index) => (
-          <section
-            className="products-category"
-            key={category.name}
-            aria-labelledby={categoryId(category.name)}
-          >
-            <div className="products-category-heading">
-              <span className="products-section-index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")} / PORTFOLIO
-              </span>
-              <div className="products-category-copy">
-                <div className="products-category-title">
-                  <h2 id={categoryId(category.name)} tabIndex={-1}>
-                    {category.name}
-                  </h2>
-                  <span className="products-category-count">
-                    {productCount(category.products.length)}
-                  </span>
-                </div>
-                <p>{category.introduction}</p>
-              </div>
-            </div>
-            <div className="products-grid">
-              {category.products.map((product) => (
-                <CatalogCard key={product.slug} product={{ ...product, category: category.name }} />
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
+      </section>
     </main>
   );
 }
 
 export function ProductDetailPage({ product }: { product: Product }) {
-  const categoryHash = categoryId(product.category);
   const relatedProducts = allProducts.filter(
     (other) => other.category === product.category && other.slug !== product.slug,
   );
@@ -179,12 +120,7 @@ export function ProductDetailPage({ product }: { product: Product }) {
           </li>
           <li>
             <ChevronRight aria-hidden="true" />
-            <Link
-              to="/products"
-              hash={categoryHash}
-              activeOptions={{ exact: true, includeHash: true }}
-              hashScrollIntoView={{ behavior: "instant", block: "start" }}
-            >
+            <Link to="/products" activeOptions={{ exact: true }}>
               {product.category}
             </Link>
           </li>
@@ -211,13 +147,7 @@ export function ProductDetailPage({ product }: { product: Product }) {
               <p className="products-lead">{product.description}</p>
             </div>
           </div>
-          <Link
-            to="/products"
-            hash={categoryHash}
-            activeOptions={{ exact: true, includeHash: true }}
-            hashScrollIntoView={{ behavior: "instant", block: "start" }}
-            className="products-return-link"
-          >
+          <Link to="/products" activeOptions={{ exact: true }} className="products-return-link">
             <ArrowLeft aria-hidden="true" />
             Return to {product.category}
           </Link>
@@ -254,13 +184,7 @@ export function ProductDetailPage({ product }: { product: Product }) {
               </p>
               <h2 id="related-products-title">More in {product.category}</h2>
             </div>
-            <Link
-              to="/products"
-              hash={categoryHash}
-              activeOptions={{ exact: true, includeHash: true }}
-              hashScrollIntoView={{ behavior: "instant", block: "start" }}
-              className="products-text-link"
-            >
+            <Link to="/products" activeOptions={{ exact: true }} className="products-text-link">
               View category <ArrowRight aria-hidden="true" />
             </Link>
           </div>

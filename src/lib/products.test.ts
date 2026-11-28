@@ -1,7 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { allProducts, productCategories } from "@/lib/products";
+import { allProducts, officialProducts, productCategories } from "@/lib/products";
 
 describe("SULTANIX product portfolio", () => {
+  it("defines the six approved official product brands and their status labels", () => {
+    expect(officialProducts.map((product) => product.name)).toEqual([
+      "SULTANIX Business",
+      "SULTANIX Assist",
+      "SULTANIX Edu",
+      "SULTANIX Secure",
+      "SULTANIX Intelligence",
+      "SULTANIX AI Studio",
+    ]);
+    expect(officialProducts.map((product) => product.status)).toEqual([
+      "Planned",
+      "Planned",
+      "Planned",
+      "Planned",
+      "Planned",
+      "Foundation Preview",
+    ]);
+  });
+
   it("contains the fifteen products provided for the company website", () => {
     expect(allProducts.map((product) => product.name)).toEqual([
       "SULTANIX AI Studio",

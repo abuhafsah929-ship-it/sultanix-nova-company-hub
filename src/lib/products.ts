@@ -1,6 +1,59 @@
 // One status wording for the whole site until the verified product inventory arrives.
 export const PRODUCT_STATUS_LABEL = "Status to be confirmed";
 
+// Approved six-product public catalogue. The original portfolio below remains intact
+// for homepage presentation and legacy /products/:slug detail routes.
+export const officialProducts = [
+  {
+    name: "SULTANIX Business",
+    slug: "business",
+    description:
+      "Planned business management capabilities spanning CRM, invoicing, inventory and operations.",
+    status: "Planned",
+    icon: "business",
+  },
+  {
+    name: "SULTANIX Assist",
+    slug: "assist",
+    description:
+      "Planned AI assistants, WhatsApp and website chatbots, customer support and automation.",
+    status: "Planned",
+    icon: "automation",
+  },
+  {
+    name: "SULTANIX Edu",
+    slug: "edu",
+    description:
+      "Planned school management capabilities for student records, CBT, examinations and results.",
+    status: "Planned",
+    icon: "learning",
+  },
+  {
+    name: "SULTANIX Secure",
+    slug: "secure",
+    description:
+      "Planned cybersecurity assessments, website protection, monitoring and security awareness.",
+    status: "Planned",
+    icon: "secure",
+  },
+  {
+    name: "SULTANIX Intelligence",
+    slug: "intelligence",
+    description:
+      "Planned tools for document processing, extraction, translation, summarisation and data analysis.",
+    status: "Planned",
+    icon: "intelligence",
+  },
+  {
+    name: "SULTANIX AI Studio",
+    slug: "ai-studio",
+    description:
+      "Foundation preview for an AI workspace. Chat, writing, design, image, video, research and productivity capabilities are planned; live AI services are not available.",
+    status: "Foundation Preview",
+    icon: "studio",
+  },
+] as const;
+
 export const productCategories = [
   {
     name: "AI & Technology",

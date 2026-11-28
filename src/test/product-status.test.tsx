@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
-import { PRODUCT_STATUS_LABEL, allProducts } from "@/lib/products";
+import { PRODUCT_STATUS_LABEL, allProducts, officialProducts } from "@/lib/products";
 
 async function renderPage(initialRoute: string) {
   const router = createRouter({
@@ -32,15 +32,24 @@ describe("Product page information honesty", () => {
     expect(screen.queryByText("Launch status to be confirmed")).not.toBeInTheDocument();
   });
 
-  it("uses the same status wording on every product card", async () => {
+  it("uses each approved status on the six official product cards", async () => {
     await renderPage("/products");
 
-    expect(screen.getAllByText(PRODUCT_STATUS_LABEL)).toHaveLength(allProducts.length);
+    expect(screen.getAllByText("Planned")).toHaveLength(5);
+    expect(screen.getAllByText("Foundation Preview")).toHaveLength(1);
+    expect(screen.queryByText(PRODUCT_STATUS_LABEL)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(officialProducts.length);
   });
 
   it("keeps the catalog free of invented links, statuses and dates", () => {
     for (const product of allProducts) {
-      expect(Object.keys(product).sort()).toEqual(["category", "description", "icon", "name", "slug"]);
+      expect(Object.keys(product).sort()).toEqual([
+        "category",
+        "description",
+        "icon",
+        "name",
+        "slug",
+      ]);
     }
   });
 });
