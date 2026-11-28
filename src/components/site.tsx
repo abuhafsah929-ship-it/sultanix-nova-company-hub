@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Blocks,
+  BrainCircuit,
   BriefcaseBusiness,
   Building2,
   CalendarDays,
@@ -17,6 +18,7 @@ import {
   Menu,
   Radio,
   Settings2,
+  ShieldCheck,
   Sparkles,
   Sprout,
   Store,
@@ -38,6 +40,8 @@ const navigation = [
 
 const productIcons: Record<string, LucideIcon> = {
   studio: Sparkles,
+  secure: ShieldCheck,
+  intelligence: BrainCircuit,
   chef: ChefHat,
   automation: Workflow,
   connect: Radio,
@@ -233,7 +237,7 @@ export function SectionIntro({
 type Product = (typeof allProducts)[number];
 
 // Reuse the existing catalog icon mapping without changing shared card presentation.
-export function ProductIcon({ icon }: { icon: Product["icon"] }) {
+export function ProductIcon({ icon }: { icon: string }) {
   const Icon = productIcons[icon] ?? Command;
   return <Icon aria-hidden="true" />;
 }

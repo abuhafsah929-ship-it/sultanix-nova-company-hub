@@ -3,7 +3,7 @@ import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/rea
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { allProducts, PRODUCT_STATUS_LABEL, productCategories } from "@/lib/products";
+import { allProducts, officialProducts, PRODUCT_STATUS_LABEL } from "@/lib/products";
 import { routeTree } from "@/routeTree.gen";
 
 // jsdom has no layout/scrolling API. Real fragment scrolling is checked in browser QA.
@@ -33,59 +33,40 @@ async function renderPage(initialRoute: string) {
   return router;
 }
 
-describe("Products directory navigation", () => {
-  it("derives four category shortcuts and their counts from the complete catalog", async () => {
+describe("Official Products catalogue", () => {
+  it("shows only the six approved product brands with their approved descriptions and statuses", async () => {
     await renderPage("/products");
 
-    const shortcuts = within(screen.getByRole("navigation", { name: "Product categories" }));
-    const links = shortcuts.getAllByRole("link");
-    expect(links).toHaveLength(productCategories.length);
-    expect(links.every((link) => !link.hasAttribute("aria-current"))).toBe(true);
-    expect(productCategories.map((category) => category.products.length)).toEqual([5, 3, 2, 5]);
-
-    productCategories.forEach((category, index) => {
-      expect(links[index]).toHaveTextContent(category.name);
-      expect(links[index]).toHaveTextContent(`${category.products.length} products`);
-      const target = screen.getByRole("heading", { name: category.name });
-      expect(links[index]).toHaveAttribute("href", `/products#${target.id}`);
-      expect(target).toHaveAttribute("tabindex", "-1");
-    });
-  });
-
-  it("keeps all fifteen readable cards visible after jumping to a category", async () => {
-    const router = await renderPage("/products");
-    const shortcuts = within(screen.getByRole("navigation", { name: "Product categories" }));
-    const education = shortcuts.getByRole("link", { name: "Education & Knowledge 2 products" });
-    fireEvent.click(education);
-
-    const target = screen.getByRole("heading", { name: "Education & Knowledge" });
-    await waitFor(() => expect(router.state.location.hash).toBe(target.id));
-    await waitFor(() => expect(target).toHaveFocus());
-    expect(education).toHaveAttribute("aria-current", "page");
-    expect(shortcuts.getAllByRole("link", { current: "page" })).toHaveLength(1);
-
-    for (const product of allProducts) {
-      const card = screen.getByRole("link", { name: product.name });
-      expect(card).toBeVisible();
-      expect(card).toHaveAttribute("href", `/products/${product.slug}`);
+    expect(screen.getAllByRole("article")).toHaveLength(6);
+    for (const product of officialProducts) {
+      const card = screen.getByRole("article", { name: product.name });
       expect(within(card).getByRole("heading", { name: product.name, level: 3 })).toBeVisible();
       expect(within(card).getByText(product.description)).toBeVisible();
-      expect(within(card).getByText(PRODUCT_STATUS_LABEL)).toBeVisible();
-      expect(within(card).getByText("View product overview")).toBeVisible();
+      expect(within(card).getByText(product.status)).toBeVisible();
+    }
+    expect(screen.getByText(/planned capabilities are not a statement/i)).toBeVisible();
+    expect(screen.queryByText("SULTANIX Chef AI")).not.toBeInTheDocument();
+    expect(screen.queryByText("SULTANIX Services")).not.toBeInTheDocument();
+  });
+
+  it("does not link planned products to unfinished detail pages", async () => {
+    await renderPage("/products");
+
+    for (const product of officialProducts.filter((item) => item.slug !== "ai-studio")) {
+      const card = screen.getByRole("article", { name: product.name });
+      expect(within(card).getByText("Details coming soon")).toBeVisible();
+      expect(within(card).queryByRole("link")).not.toBeInTheDocument();
     }
   });
 
-  it("supports a direct category fragment without hiding the other categories", async () => {
-    await renderPage("/products#category-digital-ventures");
-
-    const target = screen.getByRole("heading", { name: "Digital Ventures" });
-    await waitFor(() => expect(target).toHaveFocus());
-    expect(
-      within(screen.getByRole("main")).getAllByRole("link", { name: /^SULTANIX / }),
-    ).toHaveLength(allProducts.length);
-    for (const category of productCategories) {
-      expect(screen.getByRole("region", { name: category.name })).toBeVisible();
-    }
+  it("links AI Studio only to its existing, explicitly labelled foundation preview", async () => {
+    await renderPage("/products");
+    const card = screen.getByRole("article", { name: "SULTANIX AI Studio" });
+    expect(within(card).getByText("Foundation Preview")).toBeVisible();
+    expect(within(card).getByRole("link", { name: "Open foundation preview" })).toHaveAttribute(
+      "href",
+      "/apps/ai-studio",
+    );
   });
 });
 
@@ -112,7 +93,7 @@ describe("Product detail navigation", () => {
         name: `Return to ${product.category}`,
       });
       expect(returnLink).toHaveAttribute("href", categoryLink.getAttribute("href"));
-      expect(returnLink.getAttribute("href")).toMatch(/^\/products#category-/);
+      expect(returnLink).toHaveAttribute("href", "/products");
       expect(screen.getByRole("heading", { name: product.name, level: 1 })).toBeVisible();
       expect(screen.getAllByText(product.description)).toHaveLength(1);
       expect(screen.getAllByText(PRODUCT_STATUS_LABEL)).toHaveLength(1);
@@ -143,13 +124,13 @@ describe("Product detail navigation", () => {
     },
   );
 
-  it("returns from a product directly to its category heading", async () => {
+  it("returns from a legacy product detail page to the official catalogue", async () => {
     const router = await renderPage("/products/library");
     fireEvent.click(screen.getByRole("link", { name: "Return to Education & Knowledge" }));
 
-    const target = await screen.findByRole("heading", { name: "Education & Knowledge" });
+    await screen.findByRole("heading", { name: "Six product brands. One connected vision." });
     await waitFor(() => expect(router.state.location.pathname).toBe("/products"));
-    await waitFor(() => expect(target).toHaveFocus());
-    expect(screen.getByRole("link", { name: "SULTANIX Library" })).toBeVisible();
+    expect(screen.getByRole("article", { name: "SULTANIX Business" })).toBeVisible();
+    expect(screen.queryByRole("article", { name: "SULTANIX Library" })).not.toBeInTheDocument();
   });
 });
