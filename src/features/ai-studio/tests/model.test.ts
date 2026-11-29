@@ -62,10 +62,12 @@ describe("AI Studio Foundation model", () => {
 
   it("assigns Studio-only canonical metadata and noindex to each preview", () => {
     const head = studioPageHead("projects", "ar", "/apps/ai-studio/projects");
-    expect(head.links).toEqual([{
-      rel: "canonical",
-      href: "https://sultanix-nova-company-hub.lovable.app/apps/ai-studio/projects",
-    }]);
+    expect(head.links).toEqual([
+      {
+        rel: "canonical",
+        href: "https://sultanix-nova-company-hub.lovable.app/apps/ai-studio/projects",
+      },
+    ]);
     expect(head.meta).toContainEqual({
       property: "og:url",
       content: "https://sultanix-nova-company-hub.lovable.app/apps/ai-studio/projects",

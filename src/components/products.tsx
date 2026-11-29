@@ -149,8 +149,8 @@ export function ProductDetailPage({ product }: { product: Product }) {
             </>
           ) : (
             <>
-              This is a legacy product page. {product.name} is not part of SULTANIX’s current official
-              six-product catalogue. View the official catalogue on our{" "}
+              This is a legacy product page. {product.name} is not part of SULTANIX’s current
+              official six-product catalogue. View the official catalogue on our{" "}
               <Link to="/products">Products page</Link>.
             </>
           )}

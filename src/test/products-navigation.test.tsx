@@ -83,7 +83,9 @@ describe("Product detail navigation", () => {
         expect(noticeText).toBe(
           "This is a legacy product detail page. See the official Products page for current catalogue information.",
         );
-        expect(noticeText).not.toContain("is not part of SULTANIX’s current official six-product catalogue");
+        expect(noticeText).not.toContain(
+          "is not part of SULTANIX’s current official six-product catalogue",
+        );
       } else {
         expect(noticeText).toBe(
           `This is a legacy product page. ${product.name} is not part of SULTANIX’s current official six-product catalogue. View the official catalogue on our Products page.`,
