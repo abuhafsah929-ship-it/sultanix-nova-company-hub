@@ -1,3 +1,4 @@
+import { absoluteSeoUrl } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ProductsPage } from "@/components/content-pages";
 
@@ -15,11 +16,11 @@ export const Route = createFileRoute("/products")({
         property: "og:description",
         content: "Discover six focused product brands across the SULTANIX technology portfolio.",
       },
-      { property: "og:url", content: "/products" },
+      { property: "og:url", content: absoluteSeoUrl("/products") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/products" }],
+    links: [{ rel: "canonical", href: absoluteSeoUrl("/products") }],
   }),
   component: ProductsPage,
 });

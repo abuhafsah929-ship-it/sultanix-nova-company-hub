@@ -1,3 +1,4 @@
+import { absoluteSeoUrl } from "@/lib/seo";
 import { studioMessages, type StudioLocale, type StudioText } from "./i18n";
 import type { StudioPath } from "./types";
 
@@ -11,9 +12,9 @@ export function studioPageHead(page: keyof StudioText, locale: StudioLocale, pat
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: path },
+      { property: "og:url", content: absoluteSeoUrl(path) },
       { name: "robots", content: "noindex, nofollow" },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: absoluteSeoUrl(path) }],
   };
 }

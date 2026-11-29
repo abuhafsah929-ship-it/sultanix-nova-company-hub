@@ -71,7 +71,11 @@ export function ProductsPage() {
               <div className="products-card-action products-official-card-action">
                 <ProductStatus label={product.status} />
                 {product.slug === "ai-studio" ? (
-                  <Link to="/apps/ai-studio" className="products-preview-link">
+                  <Link
+                    to="/apps/ai-studio"
+                    search={{ lang: "en" }}
+                    className="products-preview-link"
+                  >
                     Open foundation preview <ArrowRight aria-hidden="true" />
                   </Link>
                 ) : (
@@ -99,6 +103,7 @@ export function ProductsPage() {
 }
 
 export function ProductDetailPage({ product }: { product: Product }) {
+  const isOfficialProduct = officialProducts.some((official) => official.slug === product.slug);
   const relatedProducts = allProducts.filter(
     (other) => other.category === product.category && other.slug !== product.slug,
   );
@@ -130,6 +135,27 @@ export function ProductDetailPage({ product }: { product: Product }) {
           </li>
         </ol>
       </nav>
+
+      <aside className="products-note products-shell" aria-label="Legacy product notice">
+        <span className="products-eyebrow">
+          <span aria-hidden="true" />
+          Legacy product page
+        </span>
+        <p>
+          {isOfficialProduct ? (
+            <>
+              This is a legacy product detail page. See the official{" "}
+              <Link to="/products">Products page</Link> for current catalogue information.
+            </>
+          ) : (
+            <>
+              This is a legacy product page. {product.name} is not part of SULTANIX’s current
+              official six-product catalogue. View the official catalogue on our{" "}
+              <Link to="/products">Products page</Link>.
+            </>
+          )}
+        </p>
+      </aside>
 
       <header className="products-detail-hero">
         <div className="products-shell">

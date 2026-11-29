@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { absoluteSeoUrl } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDown,
@@ -6,9 +6,8 @@ import {
   ArrowUpRight,
   Compass,
   Cpu,
-  GraduationCap,
   Layers3,
-  Orbit,
+  ShieldCheck,
 } from "lucide-react";
 import orbitalArtwork from "@/assets/sultanix-orbital.webp";
 import { HomePortfolio } from "@/components/home-portfolio";
@@ -20,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Discover the SULTANIX digital ecosystem: AI-powered products, software solutions, and technology ventures built for what comes next.",
+          "SULTANIX TECHNOLOGIES LTD is the parent technology company behind six product brands and professional technology services.",
       },
       {
         property: "og:title",
@@ -29,27 +28,25 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "A growing digital ecosystem of AI-powered products, software solutions, and technology ventures.",
+          "The parent technology company behind six product brands and intended professional technology services.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: absoluteSeoUrl("/") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: absoluteSeoUrl("/") }],
   }),
   component: HomePage,
 });
 
 const focusAreas = [
-  { label: "AI & technology", Icon: Cpu },
-  { label: "Business & digital", Icon: Layers3 },
-  { label: "Education & knowledge", Icon: GraduationCap },
-  { label: "Digital ventures", Icon: Orbit },
+  { label: "Software Products", href: "#division-software-products", Icon: Layers3 },
+  { label: "Digital Solutions", href: "#division-digital-solutions", Icon: Compass },
+  { label: "AI & Automation", href: "#division-ai-automation", Icon: Cpu },
+  { label: "Cybersecurity", href: "#division-cybersecurity", Icon: ShieldCheck },
 ];
 
-function HomePage() {
-  const [selectedCategory, setSelectedCategory] = useState(0);
-
+export function HomePage() {
   return (
     <main id="main-content" className="premium-home" tabIndex={-1}>
       <section className="premium-hero" aria-labelledby="hero-heading">
@@ -77,12 +74,13 @@ function HomePage() {
               <span>horizon.</span>
             </h1>
             <p>
-              One company. An evolving ecosystem of digital products, AI-powered applications and
-              ventures. This is SULTANIX.
+              SULTANIX TECHNOLOGIES LTD is the parent technology company behind its product brands
+              and professional technology services. We are building useful digital products and
+              solutions across software, digital experiences, AI and automation, and cybersecurity.
             </p>
             <div className="premium-hero-actions">
               <Link to="/products" className="premium-button premium-button-gold">
-                Explore our ecosystem <ArrowUpRight aria-hidden="true" />
+                Explore our products <ArrowUpRight aria-hidden="true" />
               </Link>
               <Link to="/about" className="premium-link premium-link-light">
                 Meet the company <ArrowRight aria-hidden="true" />
@@ -103,17 +101,17 @@ function HomePage() {
         </div>
       </section>
 
-      <div className="premium-focus-strip" aria-label="Explore our areas of focus">
+      <nav className="premium-focus-strip" aria-label="Operating divisions">
         <div className="premium-container">
-          {focusAreas.map(({ label, Icon }, index) => (
-            <a key={label} href="#ecosystem" onClick={() => setSelectedCategory(index)}>
+          {focusAreas.map(({ label, href, Icon }) => (
+            <a key={label} href={href}>
               <Icon aria-hidden="true" />
               <span>{label}</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           ))}
         </div>
-      </div>
+      </nav>
 
       <section
         id="company"
@@ -132,15 +130,15 @@ function HomePage() {
           </div>
           <div className="premium-company-copy">
             <h2 id="company-heading">
-              Independent by nature.
+              One company.
               <br />
-              <span>Connected by vision.</span>
+              <span>A connected vision.</span>
             </h2>
             <div className="premium-company-detail">
               <p>
-                SULTANIX TECHNOLOGIES LTD is the parent company behind a growing portfolio of
-                digital products and ventures. Different ideas, brought together by one identity and
-                a shared curiosity for what comes next.
+                SULTANIX TECHNOLOGIES LTD brings its product brands and professional technology
+                services together under one parent company. We aim to build useful, responsible
+                technology that can grow with the needs of people and organisations.
               </p>
               <Link to="/about" className="premium-link">
                 Get to know SULTANIX <ArrowUpRight aria-hidden="true" />
@@ -150,75 +148,110 @@ function HomePage() {
         </div>
       </section>
 
-      <HomePortfolio selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} />
-
       <section
-        className="premium-perspective premium-section"
-        aria-labelledby="perspective-heading"
+        id="divisions"
+        className="home-divisions premium-section"
+        aria-labelledby="divisions-heading"
       >
+        <div className="premium-container">
+          <div className="premium-divisions-heading">
+            <span className="premium-eyebrow">
+              <span />
+              Our operating divisions
+            </span>
+            <h2 id="divisions-heading">
+              Four areas of focus. <span>One connected company.</span>
+            </h2>
+          </div>
+          <div className="premium-divisions-grid">
+            <article id="division-software-products" className="premium-division-card">
+              <span className="premium-division-index">01</span>
+              <h3>Software Products</h3>
+              <p>
+                A portfolio of digital products shaped around practical needs in business, education
+                and productivity.
+              </p>
+            </article>
+            <article id="division-digital-solutions" className="premium-division-card">
+              <span className="premium-division-index">02</span>
+              <h3>Digital Solutions</h3>
+              <p>
+                Digital experiences and connected systems shaped around organisational needs.
+                Specific offerings will be shared as confirmed.
+              </p>
+            </article>
+            <article id="division-ai-automation" className="premium-division-card">
+              <span className="premium-division-index">03</span>
+              <h3>AI &amp; Automation</h3>
+              <p>
+                Exploring AI and automation concepts for assistance, communication and workflows.
+                Planned capabilities are not live offerings.
+              </p>
+            </article>
+            <article id="division-cybersecurity" className="premium-division-card">
+              <span className="premium-division-index">04</span>
+              <h3>Cybersecurity</h3>
+              <p>
+                A planned focus that includes cybersecurity assessments, website protection,
+                monitoring and security awareness.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <HomePortfolio />
+
+      <section className="premium-perspective premium-section" aria-labelledby="services-heading">
         <div className="premium-container">
           <div className="premium-perspective-top">
             <span className="premium-eyebrow premium-eyebrow-light">
               <span />
-              Our perspective
+              Professional technology services
             </span>
             <span className="premium-section-number" aria-hidden="true">
-              03 / LOOKING FORWARD
+              04 / INTENDED SERVICES
             </span>
           </div>
           <div className="premium-perspective-grid">
             <div>
-              <h2 id="perspective-heading">
-                Not just more ideas.
+              <h2 id="services-heading">
+                Practical digital work.
                 <br />
-                <span>More possibility.</span>
+                <span>Shaped around real needs.</span>
               </h2>
               <p>
-                From artificial intelligence and software to education and emerging digital
-                ventures, we see technology as a space for ideas to grow. Our portfolio brings those
-                explorations into one connected ecosystem.
+                Our intended professional technology services include web development, application
+                development, AI chatbot integration, automation, UI/UX and cybersecurity. These are
+                areas of intended focus; availability and scope will be confirmed before any service
+                is represented as currently offered.
               </p>
-              <Link to="/technology" className="premium-link premium-link-light">
-                Explore our technology focus <ArrowUpRight aria-hidden="true" />
-              </Link>
             </div>
-            <div className="premium-principles">
-              <article>
-                <span className="premium-principle-icon">
-                  <Compass aria-hidden="true" />
-                </span>
-                <div>
-                  <h3>Think independently.</h3>
-                  <p>Stay curious. Make room for a different perspective.</p>
-                </div>
-                <span className="premium-principle-index" aria-hidden="true">
-                  01
-                </span>
-              </article>
-              <article>
-                <span className="premium-principle-icon">
-                  <Layers3 aria-hidden="true" />
-                </span>
-                <div>
-                  <h3>Build connections.</h3>
-                  <p>Bring distinct products and ideas under one identity.</p>
-                </div>
-                <span className="premium-principle-index" aria-hidden="true">
-                  02
-                </span>
-              </article>
-              <article>
-                <span className="premium-principle-icon">
-                  <Orbit aria-hidden="true" />
-                </span>
-                <div>
-                  <h3>Leave space for next.</h3>
-                  <p>Let the ecosystem evolve as new possibilities take shape.</p>
-                </div>
-                <span className="premium-principle-index" aria-hidden="true">
-                  03
-                </span>
-              </article>
+            <div
+              className="premium-principles premium-service-list"
+              role="list"
+              aria-label="Intended service areas"
+            >
+              {[
+                "Web development",
+                "Application development",
+                "AI chatbot integration",
+                "Automation",
+                "UI/UX",
+                "Cybersecurity",
+              ].map((service, index) => (
+                <article key={service} role="listitem">
+                  <span className="premium-principle-icon" aria-hidden="true">
+                    <ArrowUpRight />
+                  </span>
+                  <div>
+                    <h3>{service}</h3>
+                  </div>
+                  <span className="premium-principle-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </article>
+              ))}
             </div>
           </div>
         </div>
@@ -239,12 +272,17 @@ function HomePage() {
           </div>
           <div className="premium-contact-copy">
             <p>
-              A product question, a business inquiry or a new possibility. Let’s start with a
-              conversation.
+              Explore the six official SULTANIX product brands, or contact us about the company and
+              its intended areas of work.
             </p>
-            <Link to="/contact" className="premium-button premium-button-navy">
-              Let’s talk <ArrowUpRight aria-hidden="true" />
-            </Link>
+            <div className="premium-contact-actions">
+              <Link to="/products" className="premium-button premium-button-navy">
+                Explore products <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <Link to="/contact" className="premium-link">
+                Contact SULTANIX <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
