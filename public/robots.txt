@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://sultanix-nova-company-hub.lovable.app/sitemap.xml
