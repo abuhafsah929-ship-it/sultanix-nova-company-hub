@@ -65,7 +65,7 @@ describe("Official Products catalogue", () => {
     expect(within(card).getByText("Foundation Preview")).toBeVisible();
     expect(within(card).getByRole("link", { name: "Open foundation preview" })).toHaveAttribute(
       "href",
-      "/apps/ai-studio",
+      "/apps/ai-studio?lang=en",
     );
   });
 });
@@ -76,7 +76,26 @@ describe("Product detail navigation", () => {
     async (product) => {
       await renderPage(`/products/${product.slug}`);
 
+      const legacyNotice = screen.getByRole("complementary", { name: "Legacy product notice" });
+      const noticeText = legacyNotice.querySelector("p")?.textContent?.replace(/\s+/g, " ").trim();
+      const isOfficialProduct = officialProducts.some((official) => official.slug === product.slug);
+      if (isOfficialProduct) {
+        expect(noticeText).toBe(
+          "This is a legacy product detail page. See the official Products page for current catalogue information.",
+        );
+        expect(noticeText).not.toContain("is not part of SULTANIX’s current official six-product catalogue");
+      } else {
+        expect(noticeText).toBe(
+          `This is a legacy product page. ${product.name} is not part of SULTANIX’s current official six-product catalogue. View the official catalogue on our Products page.`,
+        );
+      }
+      expect(within(legacyNotice).getByRole("link", { name: "Products page" })).toHaveAttribute(
+        "href",
+        "/products",
+      );
+
       const breadcrumbNavigation = screen.getByRole("navigation", { name: "Breadcrumb" });
+      expect(breadcrumbNavigation.nextElementSibling).toBe(legacyNotice);
       const breadcrumbs = within(breadcrumbNavigation);
       expect(breadcrumbNavigation.querySelectorAll("[aria-current]")).toHaveLength(1);
       expect(breadcrumbs.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");

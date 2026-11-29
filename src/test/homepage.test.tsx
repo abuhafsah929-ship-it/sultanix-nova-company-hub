@@ -6,120 +6,127 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HomePortfolio } from "@/components/home-portfolio";
-import { allProducts, productCategories, PRODUCT_STATUS_LABEL } from "@/lib/products";
+import { HomePage } from "@/routes/index";
+import { officialProducts } from "@/lib/products";
 
-async function renderPortfolio() {
+async function renderHome() {
   const root = createRootRoute({ component: Outlet });
-  const index = createRoute({ getParentRoute: () => root, path: "/", component: HomePortfolio });
-  const detail = createRoute({
-    getParentRoute: () => root,
-    path: "/products/$slug",
-    component: () => <p>Product destination</p>,
-  });
+  const home = createRoute({ getParentRoute: () => root, path: "/", component: HomePage });
   const products = createRoute({
     getParentRoute: () => root,
     path: "/products",
-    component: () => <p>All products</p>,
+    component: () => <p>Official products destination</p>,
+  });
+  const about = createRoute({
+    getParentRoute: () => root,
+    path: "/about",
+    component: () => <p>About destination</p>,
+  });
+  const contact = createRoute({
+    getParentRoute: () => root,
+    path: "/contact",
+    component: () => <p>Contact destination</p>,
   });
   const router = createRouter({
-    routeTree: root.addChildren([index, detail, products]),
+    routeTree: root.addChildren([home, products, about, contact]),
     history: createMemoryHistory({ initialEntries: ["/"] }),
   });
   await router.load();
   render(<RouterProvider router={router} />);
+  return router;
 }
 
-describe("Homepage product portfolio", () => {
-  it("starts with the real AI and technology catalog and the approved status wording", async () => {
-    await renderPortfolio();
-    expect(screen.getByRole("tab", { name: "AI & Technology" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    const panel = within(screen.getByRole("tabpanel"));
-    expect(panel.getAllByRole("link")).toHaveLength(productCategories[0].products.length);
-    expect(panel.getAllByText(PRODUCT_STATUS_LABEL)).toHaveLength(
-      productCategories[0].products.length,
-    );
-    for (const product of productCategories[0].products) {
-      expect(panel.getByText(product.name)).toBeVisible();
-      expect(panel.getByRole("link", { name: new RegExp(product.name) })).toHaveAttribute(
-        "href",
-        `/products/${product.slug}`,
-      );
+describe("SULTANIX Home page", () => {
+  it("introduces the parent company without implying live AI products", async () => {
+    await renderHome();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Technology.*With a wider.*horizon/i }),
+    ).toBeVisible();
+    expect(
+      screen.getByText(
+        /parent technology company behind its product brands and professional technology services/i,
+      ),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { name: /One company\. A connected vision\./i }),
+    ).toBeVisible();
+    expect(screen.getByText(/aim to build useful, responsible technology/i)).toBeVisible();
+    expect(screen.queryByText(/AI-powered applications/i)).not.toBeInTheDocument();
+  });
+
+  it("presents exactly the four official operating divisions", async () => {
+    await renderHome();
+    const divisions = screen.getByRole("region", { name: /Four areas of focus/i });
+    for (const division of [
+      "Software Products",
+      "Digital Solutions",
+      "AI & Automation",
+      "Cybersecurity",
+    ]) {
+      expect(within(divisions).getByRole("heading", { name: division })).toBeVisible();
     }
+    expect(within(divisions).getAllByRole("article")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: /Software Products/ })).toHaveAttribute(
+      "href",
+      "#division-software-products",
+    );
+    expect(screen.getByRole("link", { name: /Cybersecurity/ })).toHaveAttribute(
+      "href",
+      "#division-cybersecurity",
+    );
+    expect(
+      within(divisions).getByText(/Planned capabilities are not live offerings/i),
+    ).toBeVisible();
   });
 
-  it("switches categories without changing product facts or exposing inactive panels", async () => {
-    await renderPortfolio();
-    fireEvent.click(screen.getByRole("tab", { name: "Education & Knowledge" }));
-    expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
-    const panel = within(screen.getByRole("tabpanel"));
-    expect(panel.getAllByRole("link")).toHaveLength(2);
-    expect(panel.getByText("SULTANIX Learning")).toBeVisible();
-    expect(panel.getByText("SULTANIX Library")).toBeVisible();
-    expect(panel.queryByText("SULTANIX AI Studio")).not.toBeInTheDocument();
-    expect(panel.getAllByText(PRODUCT_STATUS_LABEL)).toHaveLength(2);
-  });
-
-  it("keeps every catalog product reachable through its existing detail route", async () => {
-    await renderPortfolio();
-    const reached = new Set<string>();
-    for (const category of productCategories) {
-      fireEvent.click(screen.getByRole("tab", { name: category.name }));
-      const panel = within(screen.getByRole("tabpanel"));
-      for (const product of category.products) {
-        expect(panel.getByRole("link", { name: new RegExp(product.name) })).toHaveAttribute(
-          "href",
-          `/products/${product.slug}`,
-        );
-        expect(panel.getByText(product.name)).toBeVisible();
-        reached.add(product.slug);
-      }
-      expect(panel.getAllByText(category.products[0].description)).toHaveLength(
-        category.products.length,
-      );
+  it("shows only the six official brands with correct statuses and Products links", async () => {
+    await renderHome();
+    const section = screen.getByRole("region", { name: /Six products/i });
+    const cards = within(section).getAllByRole("link", { name: /View official product details/ });
+    expect(cards).toHaveLength(6);
+    for (const product of officialProducts) {
+      const card = within(section).getByRole("link", {
+        name: new RegExp(`${product.name}, ${product.status}`),
+      });
+      expect(card).toHaveAttribute("href", "/products");
     }
-    expect([...reached].sort()).toEqual(allProducts.map((product) => product.slug).sort());
+    expect(within(section).getAllByText("Planned")).toHaveLength(5);
+    expect(within(section).getAllByText("Foundation Preview")).toHaveLength(1);
+    expect(
+      within(section).getByText(/does not provide live AI or production services/i),
+    ).toBeVisible();
+    for (const legacyName of ["SULTANIX Chef AI", "SULTANIX Automation", "SULTANIX Learning"]) {
+      expect(within(section).queryByText(legacyName)).not.toBeInTheDocument();
+    }
+    expect(
+      within(section).getByRole("link", { name: /Explore the official Products page/ }),
+    ).toHaveAttribute("href", "/products");
   });
 
-  it("supports wrapping arrow-key navigation and moves keyboard focus with selection", async () => {
-    await renderPortfolio();
-    const first = screen.getByRole("tab", { name: "AI & Technology" });
-    const last = screen.getByRole("tab", { name: "Digital Ventures" });
-    first.focus();
-    fireEvent.keyDown(first, { key: "ArrowLeft" });
-    expect(last).toHaveFocus();
-    expect(last).toHaveAttribute("aria-selected", "true");
-    fireEvent.keyDown(last, { key: "ArrowRight" });
-    expect(first).toHaveFocus();
-    expect(first).toHaveAttribute("aria-selected", "true");
-  });
-
-  it("supports Home and End keys with a single tab stop", async () => {
-    await renderPortfolio();
-    const tabs = screen.getAllByRole("tab");
-    fireEvent.keyDown(tabs[0], { key: "End" });
-    expect(tabs.at(-1)).toHaveFocus();
-    expect(tabs.at(-1)).toHaveAttribute("tabindex", "0");
-    expect(tabs.filter((tab) => tab.getAttribute("tabindex") === "0")).toHaveLength(1);
-    fireEvent.keyDown(tabs.at(-1)!, { key: "Home" });
-    expect(tabs[0]).toHaveFocus();
-    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-  });
-
-  it("connects every tab to a uniquely labelled panel", async () => {
-    await renderPortfolio();
-    const targets = screen.getAllByRole("tab").map((tab) => {
-      const id = tab.getAttribute("aria-controls")!;
-      const panel = document.getElementById(id);
-      expect(panel).toHaveAttribute("role", "tabpanel");
-      expect(panel).toHaveAttribute("aria-labelledby", tab.id);
-      return id;
-    });
-    expect(new Set(targets).size).toBe(productCategories.length);
+  it("qualifies every proposed professional service and links to Products and Contact", async () => {
+    await renderHome();
+    const services = screen.getByRole("region", { name: /Practical digital work/i });
+    for (const service of [
+      "Web development",
+      "Application development",
+      "AI chatbot integration",
+      "Automation",
+      "UI/UX",
+      "Cybersecurity",
+    ]) {
+      expect(within(services).getByRole("heading", { name: service })).toBeVisible();
+    }
+    expect(within(services).getByText(/availability and scope will be confirmed/i)).toBeVisible();
+    const closing = screen.getByRole("region", { name: /Good things begin/i });
+    expect(within(closing).getByRole("link", { name: /Explore products/ })).toHaveAttribute(
+      "href",
+      "/products",
+    );
+    expect(within(closing).getByRole("link", { name: /Contact SULTANIX/ })).toHaveAttribute(
+      "href",
+      "/contact",
+    );
   });
 });

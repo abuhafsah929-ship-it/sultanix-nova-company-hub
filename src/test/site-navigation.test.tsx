@@ -34,23 +34,21 @@ async function renderNavigation(initialEntries = ["/about"]) {
   const router = createRouter({ routeTree: root.addChildren(pages), history });
   await router.load();
   render(<RouterProvider router={router} />);
-  await screen.findByRole("heading", { name: initialEntries.at(-1), exact: true });
+  await screen.findByRole("heading", { name: initialEntries.at(-1)! });
   return { router, history };
 }
 
 async function openMenu() {
-  fireEvent.click(screen.getByRole("button", { name: "Open navigation menu", exact: true }));
-  return screen.findByRole("dialog", { name: "Explore SULTANIX", exact: true });
+  fireEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
+  return screen.findByRole("dialog", { name: "Explore SULTANIX" });
 }
 
 async function expectMenuClosed() {
   await waitFor(() => {
-    expect(
-      screen.queryByRole("dialog", { name: "Explore SULTANIX", exact: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Explore SULTANIX" })).not.toBeInTheDocument();
   });
   await waitFor(() => {
-    expect(screen.getByRole("button", { name: "Open navigation menu", exact: true })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Open navigation menu" })).toHaveFocus();
   });
 }
 
@@ -58,8 +56,8 @@ describe("Mobile navigation route changes", () => {
   it("still closes when a menu link is selected", async () => {
     await renderNavigation();
     const dialog = await openMenu();
-    fireEvent.click(within(dialog).getByRole("link", { name: "Products", exact: true }));
-    await screen.findByRole("heading", { name: "/products", exact: true });
+    fireEvent.click(within(dialog).getByRole("link", { name: "Products" }));
+    await screen.findByRole("heading", { name: "/products" });
     await expectMenuClosed();
   });
 
@@ -69,7 +67,7 @@ describe("Mobile navigation route changes", () => {
     await act(async () => {
       await router.navigate({ to: "/contact" });
     });
-    await screen.findByRole("heading", { name: "/contact", exact: true });
+    await screen.findByRole("heading", { name: "/contact" });
     await expectMenuClosed();
   });
 
@@ -79,7 +77,7 @@ describe("Mobile navigation route changes", () => {
     await act(async () => {
       history.back();
     });
-    await screen.findByRole("heading", { name: "/", exact: true });
+    await screen.findByRole("heading", { name: "/" });
     await expectMenuClosed();
   });
 
@@ -88,12 +86,12 @@ describe("Mobile navigation route changes", () => {
     await act(async () => {
       history.back();
     });
-    await screen.findByRole("heading", { name: "/about", exact: true });
+    await screen.findByRole("heading", { name: "/about" });
     await openMenu();
     await act(async () => {
       history.forward();
     });
-    await screen.findByRole("heading", { name: "/products", exact: true });
+    await screen.findByRole("heading", { name: "/products" });
     await expectMenuClosed();
   });
 
